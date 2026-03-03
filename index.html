@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Lesson 6: Web Storage API</title>
+    <style>
+        body { font-family: sans-serif; background: #f0f2f5; display: flex; justify-content: center; padding: 40px; }
+        .app-card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 400px; }
+        .input-group { display: flex; gap: 10px; margin-bottom: 20px; }
+        input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 6px; }
+        button { padding: 10px 15px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 6px; }
+        ul { list-style: none; padding: 0; }
+        li { background: #f9f9f9; margin-bottom: 8px; padding: 10px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #007bff; }
+        .delete-btn { background: #ff4d4d; font-size: 12px; padding: 5px 10px; }
+        .storage-info { font-size: 12px; color: #666; margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px; }
+        body.light {background: #f0f2f5; color: #000;}
+        body.dark {background: #1a1a1a;color: #e0e0e0;}
+        body.dark .app-card {background: #2d2d2d;color: #e0e0e0;}
+        body.dark li {background: #3a3a3a;}
+        body.dark input,
+        body.dark button {background: #444;color: #eee;border-color: #555;}
+        body.dark button.delete-btn {background: #ff4d4d; }
+        body.dark .task-text {color: #e0e0e0;}
+        li.completed .task-text {text-decoration: line-through;color: #888 !important;}
+    </style>
+</head>
+<body>
+
+    <div class="app-card">
+        <h2>My Persist List 📝</h2>
+        <button onclick="toggleTheme()">Сменить тему</button>
+        <div class="input-group">
+            <input type="text" id="taskInput" placeholder="Что нужно сделать?">
+            <button onclick="addTask()">Добавить</button>
+        </div>
+        
+        <ul id="taskList"></ul>
+
+        <div class="storage-info">
+            Статус хранилища: <span id="storageStatus">Пусто</span>
+        </div>
+        <button onclick="clearStorage()" style="background: #6c757d; width: 100%; margin-top: 10px;">Очистить всё</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
